@@ -239,17 +239,6 @@ body {
   color: var(--font);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --font: #ffffff;
-  }
-
-  button, .button_link, input, select, textarea {
-    background-color: gainsboro;
-  }
-}
-
 nav#game_menu {
   padding: 1rem 2vmin 1rem 2vmin;
 }

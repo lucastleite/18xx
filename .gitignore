@@ -45,3 +45,4 @@ MAINLINE 1864 Forty-Niner Rules.pdf
 
 # Claude Code local settings
 .claude/settings.local.json
+zscaler-ca.pem

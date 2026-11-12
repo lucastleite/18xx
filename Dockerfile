@@ -5,11 +5,8 @@ RUN mkdir /18xx
 WORKDIR /18xx
 RUN git config --global --add safe.directory /18xx
 
-RUN if [ "$RACK_ENV" = "development" ]; \
-    then \
-      curl -s https://registry.npmjs.org/esbuild-linux-64/-/esbuild-linux-64-0.14.36.tgz | tar xz; \
-      mv package/bin/esbuild /usr/local/bin && rm -rf package; \
-    fi;
+RUN curl -s https://registry.npmjs.org/esbuild-linux-64/-/esbuild-linux-64-0.14.36.tgz | tar xz && \
+    mv package/bin/esbuild /usr/local/bin && rm -rf package
 
 COPY Gemfile Gemfile.lock ./
 RUN if [ "$RACK_ENV" = "production" ]; \
@@ -24,3 +21,7 @@ CMD bundle exec rake dev_up && \
 # default target, which has to stay last, needs the code
 FROM base
 COPY . .
+
+RUN if [ "$RACK_ENV" = "production" ]; \
+    then KEEP_ASSETS=true bundle exec rake precompile; \
+    fi;

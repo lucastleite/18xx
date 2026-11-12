@@ -14,8 +14,6 @@ validate*.json
 migrate*.json
 validate/
 
-# the prod config mounts ./public
-public/
 
 #*#
 *~
