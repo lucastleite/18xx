@@ -2584,6 +2584,10 @@ module Engine
         !corporation.minor?
       end
 
+      def show_market_row?(_corporation)
+        true
+      end
+
       def corporation_show_individual_reserved_shares?(_corporation)
         true
       end
