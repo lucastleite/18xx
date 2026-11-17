@@ -3639,6 +3639,16 @@ module Engine
 
       def corporation_size_name(_entity); end
 
+      def extra_spreadsheet_columns
+        []
+      end
+
+      def extra_spreadsheet_value(_corporation, _column); end
+
+      def extra_spreadsheet_sort_value(_corporation, _column)
+        0
+      end
+
       def company_status_str(_company); end
 
       def status_str(_corporation); end
