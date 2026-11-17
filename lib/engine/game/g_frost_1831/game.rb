@@ -777,6 +777,10 @@ module Engine
           super(factions) + super(others)
         end
 
+        def show_market_row?(corporation)
+          !faction?(corporation)
+        end
+
         def player_shares_sort(player, shares_by_corporation)
           factions, others = shares_by_corporation.partition { |c, _| faction?(c) }
           super(player, factions) + super(player, others)
