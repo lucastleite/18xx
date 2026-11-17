@@ -3639,6 +3639,12 @@ module Engine
 
       def corporation_size_name(_entity); end
 
+      def extra_phase_columns
+        []
+      end
+
+      def extra_phase_value(_phase, _column); end
+
       def extra_spreadsheet_columns
         []
       end
