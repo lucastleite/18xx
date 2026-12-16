@@ -986,7 +986,7 @@ describe 'Assets' do
         expect(game.round.active_step).to be_an_instance_of(step_class)
       end
 
-      def render_frost(game, tab = '')
+      def render_frost(game, tab = '', optional_rules: [])
         player = game.active_players.first
         player = player.owner unless player.player?
         render(
@@ -996,6 +996,7 @@ describe 'Assets' do
             user: { id: player.id, name: player.name },
             players: game.players.sort_by(&:id).map { |p| { id: p.id, name: p.name } },
             title: 'Frost 1831',
+            settings: { optional_rules: optional_rules },
             actions: game.actions.map(&:to_h),
             loaded: true,
           },
@@ -1068,6 +1069,14 @@ describe 'Assets' do
         end
 
         expect(render_frost(game)).to include('Upgrade Trains', 'Influence by', '◆')
+      end
+
+      it 'renders the optional rules in the Info tab' do
+        game = Engine::Game::GFrost1831::Game.new({ 1 => 'Player 1', 2 => 'Player 2', 3 => 'Player 3' },
+                                                  id: 1, optional_rules: [:tight_regulation])
+
+        expect(render_frost(game, '#info', optional_rules: [:tight_regulation]))
+          .to include('Tight Regulation', 'All 4 Market Regulation criteria begin at Tight Regulation')
       end
 
       it 'renders the Proposal of a Voting Round with the regulations in the help' do

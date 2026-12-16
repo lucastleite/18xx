@@ -679,7 +679,7 @@ module Engine
           @government_marker = GOVERNMENT_START.dup
           @faction_influence = Hash.new(0)
           @parliament_open = false
-          @regulations = REGULATIONS.transform_values { |name| { name: name, position: NORMAL } }
+          @regulations = REGULATIONS.transform_values { |name| { name: name, position: starting_regulation } }
           @player_influence = Hash.new(0)
 
           factions.each { |faction| @bank.spend(self.class::FACTION_TREASURY, faction) }
@@ -708,6 +708,15 @@ module Engine
           setup_use_influence
           setup_favor
           setup_parliament_track
+          apply_r3_limits if tight_regulation?
+        end
+
+        def tight_regulation?
+          @optional_rules&.include?(:tight_regulation)
+        end
+
+        def starting_regulation
+          tight_regulation? ? self.class::TIGHT : self.class::NORMAL
         end
 
         def setup_favor
